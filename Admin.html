@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pashto Books Admin</title>
+<style>
+body{font-family:Arial;background:#eee;padding:20px}
+.box{max-width:450px;margin:30px auto;background:white;padding:22px;border-radius:12px}
+input,button{width:100%;padding:13px;margin:9px 0;box-sizing:border-box}
+button{background:#176b45;color:white;border:0;border-radius:6px}
+#panel{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>د کتابونو اداره</h2>
+<div id="login">
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+</div>
+<div id="panel">
+<h3>نوی کتاب اضافه کړه</h3>
+<input id="title" placeholder="د کتاب نوم">
+<input id="author" placeholder="د لیکوال نوم">
+<input id="category" placeholder="کتګوري">
+<input id="language" value="پښتو">
+<input id="pdf" placeholder="د PDF فایل نوم یا لینک">
+<input id="cover" placeholder="د انځور لینک">
+<button id="addBtn">کتاب خپور کړه</button>
+<button id="logoutBtn">Logout</button>
+</div>
+<p id="msg"></p>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyC-5fjtVbici04aQzABJbDSZFT4BEJdUDw",
+authDomain:"pashto-books-eae74.firebaseapp.com",
+projectId:"pashto-books-eae74",
+storageBucket:"pashto-books-eae74.firebasestorage.app",
+messagingSenderId:"528700492418",
+appId:"1:528700492418:web:36d78bc5ad6ccc7419029b",
+measurementId:"G-M5N8XMJ6YY"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const msg=document.getElementById("msg");
+
+onAuthStateChanged(auth,user=>{
+if(user&&user.email==="sraziqullah@gmail.com"){
+document.getElementById("login").style.display="none";
+document.getElementById("panel").style.display="block";
+}else{
+document.getElementById("login").style.display="block";
+document.getElementById("panel").style.display="none";
+}
+});
+
+document.getElementById("loginBtn").onclick=async()=>{
+try{
+await signInWithEmailAndPassword(auth,email.value,password.value);
+msg.textContent="ننوتل بریالي شول";
+}catch(e){msg.textContent="ایمیل یا پاسورډ سم نه دی";}
+};
+
+document.getElementById("addBtn").onclick=async()=>{
+const title=document.getElementById("title").value.trim();
+const author=document.getElementById("author").value.trim();
+const pdf=document.getElementById("pdf").value.trim();
+if(!title||!author||!pdf){msg.textContent="نوم، لیکوال او PDF حتمي دي";return;}
+try{
+await addDoc(collection(db,"books"),{
+title:title,
+author:author,
+category:document.getElementById("category").value,
+language:document.getElementById("language").value,
+pdf:pdf,
+cover:document.getElementById("cover").value,
+createdAt:serverTimestamp()
+});
+msg.textContent="کتاب اضافه شو";
+}catch(e){msg.textContent=e.message;}
+};
+
+document.getElementById("logoutBtn").onclick=()=>signOut(auth);
+</script>
+</body>
+</html>
