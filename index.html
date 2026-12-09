@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ps" dir="rtl">
 <head>
@@ -6,6 +7,7 @@
 <meta name="theme-color" content="#0f4b3d">
 <title>کتابتون — پښتو ناولونه او کتابونه</title>
 <meta name="description" content="پښتو ناولونه او کتابونه ولولئ او ډاونلوډ یې کړئ.">
+
 <style>
 :root{--g:#0f4b3d;--g2:#176451;--bg:#fbfaf6;--card:#fff;--muted:#6f7672;--line:#e9e5dc;--gold:#d6ad59}
 *{box-sizing:border-box}
@@ -15,129 +17,332 @@ button,input,select{font:inherit}
 .wrap{width:min(1100px,calc(100% - 24px));margin:auto}
 header{position:sticky;top:0;z-index:30;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{height:68px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:var(--g);color:white;display:grid;place-items:center;font-weight:900;font-size:22px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--g);color:white;display:grid;place-items:center;font-weight:900;font-size:22px}
 .hero{padding:54px 0 40px;background:linear-gradient(135deg,#f5eedf,#fff)}
-.hero h1{font-size:clamp(34px,8vw,60px);line-height:1.2;margin:8px 0 14px}.hero h1 span{color:var(--g)}
+.hero h1{font-size:clamp(34px,8vw,60px);line-height:1.2;margin:8px 0 14px}
+.hero h1 span{color:var(--g)}
 .hero p{color:var(--muted);margin:0 0 20px}
 .search{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:7px;box-shadow:0 12px 30px rgba(15,75,61,.08)}
-.search input{flex:1;min-width:0;border:0;outline:0;padding:13px}.search button{border:0;background:var(--g);color:#fff;border-radius:11px;padding:10px 18px;font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffffc9;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}.stat strong{display:block;color:var(--g);font-size:21px}.stat span{font-size:11px;color:var(--muted)}
-section{padding:44px 0}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.head h2{margin:3px 0 0;font-size:27px}.eyebrow{font-size:12px;font-weight:900;color:var(--g)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:999px;font-weight:800}.chip.active{background:var(--g);color:#fff;border-color:var(--g)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.cover{aspect-ratio:3/4;background:linear-gradient(145deg,#173d34,#2e7562);display:grid;place-items:center;padding:18px;color:white;text-align:center;font-size:18px;font-weight:900;position:relative}.cover small{display:block;font-size:10px;font-weight:500;opacity:.75;margin-top:8px}.badge{position:absolute;top:9px;right:9px;background:#fffffff0;color:var(--g);padding:4px 8px;border-radius:999px;font-size:9px}
-.body{padding:12px}.title{font-size:15px;line-height:1.5;margin:0 0 4px}.author{font-size:11px;color:var(--muted);margin:0 0 10px}.meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}.meta span{font-size:9px;background:#f4f2ed;padding:4px 6px;border-radius:7px}
-.actions{display:grid;grid-template-columns:1fr;gap:7px}.btn{display:flex;align-items:center;justify-content:center;border-radius:9px;padding:9px 8px;font-size:11px;font-weight:900;border:0}.primary{background:var(--g);color:white}.outline{border:1px solid var(--g);color:var(--g);background:#fff}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px}
+.search button{border:0;background:var(--g);color:#fff;border-radius:11px;padding:10px 18px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.stat{background:#ffffffc9;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}
+.stat strong{display:block;color:var(--g);font-size:21px}
+.stat span{font-size:11px;color:var(--muted)}
+section{padding:44px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.head h2{margin:3px 0 0;font-size:27px}
+.eyebrow{font-size:12px;font-weight:900;color:var(--g)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:999px;font-weight:800}
+.chip.active{background:var(--g);color:#fff;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cover{aspect-ratio:3/4;background:linear-gradient(145deg,#173d34,#2e7562);display:grid;place-items:center;padding:18px;color:white;text-align:center;font-size:18px;font-weight:900;position:relative;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.cover small{display:block;font-size:10px;font-weight:500;opacity:.75;margin-top:8px}
+.badge{position:absolute;top:9px;right:9px;background:#fffffff0;color:var(--g);padding:4px 8px;border-radius:999px;font-size:9px;z-index:2}
+.body{padding:12px}
+.title{font-size:15px;line-height:1.5;margin:0 0 4px}
+.author{font-size:11px;color:var(--muted);margin:0 0 10px}
+.meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.meta span{font-size:9px;background:#f4f2ed;padding:4px 6px;border-radius:7px}
+.actions{display:grid;grid-template-columns:1fr;gap:7px}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:9px;padding:9px 8px;font-size:11px;font-weight:900;border:0;cursor:pointer}
+.primary{background:var(--g);color:white}
+.outline{border:1px solid var(--g);color:var(--g);background:#fff}
 .sort{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px}
-.empty{padding:40px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:15px}.hidden{display:none!important}
-.note{background:var(--g);color:#fff;border-radius:20px;padding:24px}.note p{color:#d8e7e1}
+.empty{padding:40px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:15px}
+.hidden{display:none!important}
+.note{background:var(--g);color:#fff;border-radius:20px;padding:24px}
+.note p{color:#d8e7e1}
 footer{text-align:center;padding:28px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-.modal{position:fixed;inset:0;background:#0008;z-index:100;display:none;align-items:center;justify-content:center;padding:12px}.modal.open{display:flex}.modalbox{background:#fff;width:min(850px,100%);border-radius:16px;overflow:hidden}.modaltop{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}.reader{width:100%;height:78vh;border:0}.close{border:0;background:#f2f0eb;border-radius:8px;width:36px;height:36px}
+.modal{position:fixed;inset:0;background:#0008;z-index:100;display:none;align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.modalbox{background:#fff;width:min(850px,100%);border-radius:16px;overflow:hidden}
+.modaltop{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}
+.reader{width:100%;height:78vh;border:0}
+.close{border:0;background:#f2f0eb;border-radius:8px;width:36px;height:36px;cursor:pointer}
+#loading{padding:20px;text-align:center;color:var(--muted)}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.actions{grid-template-columns:1fr 1fr}}
 @media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
+
 <body>
-<header><div class="wrap nav"><div class="brand"><div class="logo">ک</div><div><strong>کتابتون</strong><div style="font-size:11px;color:#6f7672">پښتو ناولونه او کتابونه</div></div></div></div></header>
+<header>
+<div class="wrap nav">
+<div class="brand">
+<div class="logo">ک</div>
+<div>
+<strong>کتابتون</strong>
+<div style="font-size:11px;color:#6f7672">پښتو ناولونه او کتابونه</div>
+</div>
+</div>
+</div>
+</header>
 
 <main>
 <section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">ستاسو ډیجیټل کتابتون</span>
-    <h1>ناولونه او کتابونه <span>ولولئ او ډاونلوډ یې کړئ</span></h1>
-    <p>د کتاب نوم، لیکوال یا کتګورۍ له مخې لټون وکړئ.</p>
-    <div class="search"><input id="q" placeholder="د کتاب یا لیکوال نوم..."><button id="searchBtn">لټون</button></div>
-    <div class="stats">
-      <div class="stat"><strong id="bookCount">0</strong><span>کتابونه</span></div>
-      <div class="stat"><strong id="catCount">0</strong><span>کتګورۍ</span></div>
-      <div class="stat"><strong>24/7</strong><span>لاسرسی</span></div>
-    </div>
-  </div>
+<div class="wrap">
+<span class="eyebrow">ستاسو ډیجیټل کتابتون</span>
+<h1>ناولونه او کتابونه <span>ولولئ او ډاونلوډ یې کړئ</span></h1>
+<p>د کتاب نوم، لیکوال یا کتګورۍ له مخې لټون وکړئ.</p>
+<div class="search">
+<input id="q" placeholder="د کتاب یا لیکوال نوم...">
+<button id="searchBtn">لټون</button>
+</div>
+<div class="stats">
+<div class="stat"><strong id="bookCount">0</strong><span>کتابونه</span></div>
+<div class="stat"><strong id="catCount">0</strong><span>کتګورۍ</span></div>
+<div class="stat"><strong>24/7</strong><span>لاسرسی</span></div>
+</div>
+</div>
 </section>
 
 <section>
-  <div class="wrap">
-    <div class="head"><div><span class="eyebrow">فلټر</span><h2>کتګورۍ</h2></div><button id="clear" class="chip">ټول کتابونه</button></div>
-    <div id="chips" class="chips"></div>
-  </div>
+<div class="wrap">
+<div class="head">
+<div><span class="eyebrow">فلټر</span><h2>کتګورۍ</h2></div>
+<button id="clear" class="chip">ټول کتابونه</button>
+</div>
+<div id="chips" class="chips"></div>
+</div>
 </section>
 
 <section style="padding-top:18px">
-  <div class="wrap">
-    <div class="head"><div><span class="eyebrow">کتابتون</span><h2 id="resultTitle">ټول کتابونه</h2></div>
-      <select id="sort" class="sort"><option value="newest">نوي لومړی</option><option value="title">د نوم له مخې</option><option value="author">د لیکوال له مخې</option></select>
-    </div>
-    <div id="grid" class="grid"></div>
-    <div id="empty" class="empty hidden">کتاب ونه موندل شو.</div>
-  </div>
+<div class="wrap">
+<div class="head">
+<div><span class="eyebrow">کتابتون</span><h2 id="resultTitle">ټول کتابونه</h2></div>
+<select id="sort" class="sort">
+<option value="newest">نوي لومړی</option>
+<option value="title">د نوم له مخې</option>
+<option value="author">د لیکوال له مخې</option>
+</select>
+</div>
+<div id="loading">کتابونه لوډ کېږي...</div>
+<div id="grid" class="grid"></div>
+<div id="empty" class="empty hidden">کتاب ونه موندل شو.</div>
+</div>
 </section>
 
 <section>
-  <div class="wrap"><div class="note"><h2>د کتاب اضافه کول اوس اسانه دي</h2><p>راتلونکی کتاب یوازې PDF Upload کړه او د <b>books.js</b> فایل کې یو نوی ریکارډ اضافه کړه. Design ته اړتیا نشته چې بدل یې کړې.</p></div></div>
+<div class="wrap">
+<div class="note">
+<h2>د کتابونو کتابتون</h2>
+<p>نوي کتابونه د ادارې له برخې څخه اضافه او خپاره کړئ. خپاره شوي کتابونه به دلته په خپله ښکاره شي.</p>
+</div>
+</div>
 </section>
 </main>
 
 <footer>© <span id="year"></span> کتابتون</footer>
 
 <div class="modal" id="modal">
-  <div class="modalbox">
-    <div class="modaltop"><strong id="modalTitle">کتاب</strong><button class="close" id="close">✕</button></div>
-    <iframe id="reader" class="reader"></iframe>
-  </div>
+<div class="modalbox">
+<div class="modaltop">
+<strong id="modalTitle">کتاب</strong>
+<button class="close" id="close">✕</button>
+</div>
+<iframe id="reader" class="reader"></iframe>
+</div>
 </div>
 
 <script src="books.js"></script>
-<script>
-let active="ټول", query="";
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const cats=()=>["ټول",...new Set(BOOKS.map(b=>b.category).filter(Boolean))];
 
-function drawChips(){
-  $("#chips").innerHTML=cats().map(c=>`<button class="chip ${c===active?"active":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-  document.querySelectorAll("#chips .chip").forEach(b=>b.onclick=()=>{active=b.dataset.c;drawChips();render()});
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC-5fjtVbici04aQzABJbDSZFT4BEJdUDw",
+  authDomain: "pashto-books-eae74.firebaseapp.com",
+  projectId: "pashto-books-eae74",
+  storageBucket: "pashto-books-eae74.firebasestorage.app",
+  messagingSenderId: "528700492418",
+  appId: "1:528700492418:web:36d78bc5ad6ccc7419029b",
+  measurementId: "G-M5N8XMJ6YY"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let BOOK_LIST = [];
+let active = "ټول";
+let query = "";
+
+const $ = s => document.querySelector(s);
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[m]));
+
+function normalizeBook(doc) {
+  const d = doc.data();
+  return {
+    id: doc.id,
+    title: d.title || "",
+    author: d.author || "",
+    category: d.category || "نور",
+    language: d.language || "پښتو",
+    pdf: d.pdf || "",
+    cover: d.cover || "",
+    date: d.createdAt?.toDate ? d.createdAt.toDate().toISOString() : (d.date || ""),
+    pages: d.pages || "",
+    featured: d.featured || false
+  };
 }
-function list(){
-  const q=query.trim().toLowerCase();
-  let a=BOOKS.filter(b=>(active==="ټول"||b.category===active)&&(!q||`${b.title} ${b.author} ${b.category} ${b.language}`.toLowerCase().includes(q)));
-  if($("#sort").value==="title")a.sort((x,y)=>x.title.localeCompare(y.title,"ps"));
-  else if($("#sort").value==="author")a.sort((x,y)=>x.author.localeCompare(y.author,"ps"));
-  else a.sort((x,y)=>new Date(y.date)-new Date(x.date));
+
+async function loadBooks() {
+  $("#loading").classList.remove("hidden");
+
+  let oldBooks = [];
+  try {
+    if (typeof BOOKS !== "undefined" && Array.isArray(BOOKS)) {
+      oldBooks = BOOKS;
+    }
+  } catch (e) {}
+
+  try {
+    const snapshot = await getDocs(collection(db, "books"));
+    const firebaseBooks = snapshot.docs
+      .map(normalizeBook)
+      .filter(b => b.title && b.author && b.pdf);
+
+    const combined = [...oldBooks];
+    firebaseBooks.forEach(book => {
+      const index = combined.findIndex(
+        old => old.title?.trim() === book.title.trim()
+      );
+      if (index >= 0) combined[index] = book;
+      else combined.push(book);
+    });
+
+    BOOK_LIST = combined;
+  } catch (error) {
+    console.error("Firebase error:", error);
+    BOOK_LIST = oldBooks;
+  }
+
+  $("#loading").classList.add("hidden");
+  drawChips();
+  render();
+}
+
+function cats() {
+  return ["ټول", ...new Set(BOOK_LIST.map(b => b.category).filter(Boolean))];
+}
+
+function drawChips() {
+  $("#chips").innerHTML = cats().map(c =>
+    `<button class="chip ${c === active ? "active" : ""}" data-c="${esc(c)}">${esc(c)}</button>`
+  ).join("");
+
+  document.querySelectorAll("#chips .chip").forEach(b => {
+    b.onclick = () => {
+      active = b.dataset.c;
+      drawChips();
+      render();
+    };
+  });
+}
+
+function list() {
+  const q = query.trim().toLowerCase();
+
+  let a = BOOK_LIST.filter(b =>
+    (active === "ټول" || b.category === active) &&
+    (!q || `${b.title} ${b.author} ${b.category} ${b.language}`.toLowerCase().includes(q))
+  );
+
+  if ($("#sort").value === "title") {
+    a.sort((x,y) => x.title.localeCompare(y.title,"ps"));
+  } else if ($("#sort").value === "author") {
+    a.sort((x,y) => x.author.localeCompare(y.author,"ps"));
+  } else {
+    a.sort((x,y) => new Date(y.date || 0) - new Date(x.date || 0));
+  }
+
   return a;
 }
-function openBook(id){
-  const b=BOOKS.find(x=>x.id===id); if(!b)return;
-  $("#modalTitle").textContent=b.title;
-  $("#reader").src=encodeURI(b.pdf);
+
+window.openBook = function(id) {
+  const b = BOOK_LIST.find(x => String(x.id) === String(id));
+  if (!b || !b.pdf) return;
+
+  $("#modalTitle").textContent = b.title;
+  $("#reader").src = encodeURI(b.pdf);
   $("#modal").classList.add("open");
-}
-function render(){
-  const a=list();
-  $("#grid").innerHTML=a.map(b=>`<article class="card">
-    <div class="cover">${b.featured?'<span class="badge">ځانګړی</span>':""}<div>${esc(b.title)}<small>${esc(b.author)}</small></div></div>
-    <div class="body">
-      <h3 class="title">${esc(b.title)}</h3>
-      <p class="author">✍️ ${esc(b.author)}</p>
-      <div class="meta"><span>${esc(b.category)}</span><span>${esc(b.language)}</span>${b.pages?`<span>${esc(b.pages)} مخونه</span>`:""}</div>
-      <div class="actions">
-        <button class="btn primary" onclick="openBook('${b.id}')">📖 لوستل</button>
-        <a class="btn outline" href="${encodeURI(b.pdf)}" download>⬇️ ډاونلوډ</a>
+};
+
+function render() {
+  const a = list();
+
+  $("#grid").innerHTML = a.map(b => `
+    <article class="card">
+      <div class="cover">
+        ${b.featured ? '<span class="badge">ځانګړی</span>' : ""}
+        ${b.cover ? `<img src="${esc(b.cover)}" alt="${esc(b.title)}" onerror="this.remove()">` : ""}
+        <div>${esc(b.title)}<small>${esc(b.author)}</small></div>
       </div>
-    </div>
-  </article>`).join("");
-  $("#empty").classList.toggle("hidden",a.length>0);
-  $("#resultTitle").textContent=active==="ټول"?"ټول کتابونه":active;
-  $("#bookCount").textContent=BOOKS.length;
-  $("#catCount").textContent=cats().length-1;
+      <div class="body">
+        <h3 class="title">${esc(b.title)}</h3>
+        <p class="author">✍️ ${esc(b.author)}</p>
+        <div class="meta">
+          <span>${esc(b.category)}</span>
+          <span>${esc(b.language)}</span>
+          ${b.pages ? `<span>${esc(b.pages)} مخونه</span>` : ""}
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="openBook('${esc(b.id)}')">📖 لوستل</button>
+          <a class="btn outline" href="${encodeURI(b.pdf)}" download>⬇️ ډاونلوډ</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  $("#empty").classList.toggle("hidden", a.length > 0);
+  $("#resultTitle").textContent = active === "ټول" ? "ټول کتابونه" : active;
+  $("#bookCount").textContent = BOOK_LIST.length;
+  $("#catCount").textContent = cats().length - 1;
 }
-$("#q").oninput=e=>{query=e.target.value;render()};
-$("#searchBtn").onclick=()=>{query=$("#q").value;render()};
-$("#sort").onchange=render;
-$("#clear").onclick=()=>{active="ټول";query="";$("#q").value="";drawChips();render()};
-$("#close").onclick=()=>$("#modal").classList.remove("open");
-$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("open")};
-$("#year").textContent=new Date().getFullYear();
-drawChips();render();
+
+$("#q").oninput = e => {
+  query = e.target.value;
+  render();
+};
+
+$("#searchBtn").onclick = () => {
+  query = $("#q").value;
+  render();
+};
+
+$("#sort").onchange = render;
+
+$("#clear").onclick = () => {
+  active = "ټول";
+  query = "";
+  $("#q").value = "";
+  drawChips();
+  render();
+};
+
+$("#close").onclick = () => {
+  $("#modal").classList.remove("open");
+  $("#reader").src = "";
+};
+
+$("#modal").onclick = e => {
+  if (e.target.id === "modal") {
+    $("#modal").classList.remove("open");
+    $("#reader").src = "";
+  }
+};
+
+$("#year").textContent = new Date().getFullYear();
+
+loadBooks();
 </script>
 </body>
 </html>
