@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#0f4b3d">
 <title>کتابتون — پښتو ناولونه او کتابونه</title>
 <meta name="description" content="پښتو ناولونه او کتابونه ولولئ او ډاونلوډ یې کړئ.">
-
 <style>
 :root{--g:#0f4b3d;--g2:#176451;--bg:#fbfaf6;--card:#fff;--muted:#6f7672;--line:#e9e5dc;--gold:#d6ad59}
 *{box-sizing:border-box}
@@ -48,6 +47,7 @@ section{padding:44px 0}
 .author{font-size:11px;color:var(--muted);margin:0 0 10px}
 .meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
 .meta span{font-size:9px;background:#f4f2ed;padding:4px 6px;border-radius:7px}
+.counts{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 11px;color:var(--muted);font-size:10px}
 .actions{display:grid;grid-template-columns:1fr;gap:7px}
 .btn{display:flex;align-items:center;justify-content:center;border-radius:9px;padding:9px 8px;font-size:11px;font-weight:900;border:0;cursor:pointer}
 .primary{background:var(--g);color:white}
@@ -69,7 +69,6 @@ footer{text-align:center;padding:28px 0;color:var(--muted);font-size:12px;border
 @media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
 <header>
 <div class="wrap nav">
@@ -153,16 +152,18 @@ footer{text-align:center;padding:28px 0;color:var(--muted);font-size:12px;border
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {
+ getFirestore, collection, getDocs, doc, updateDoc, increment
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC-5fjtVbici04aQzABJbDSZFT4BEJdUDw",
-  authDomain: "pashto-books-eae74.firebaseapp.com",
-  projectId: "pashto-books-eae74",
-  storageBucket: "pashto-books-eae74.firebasestorage.app",
-  messagingSenderId: "528700492418",
-  appId: "1:528700492418:web:36d78bc5ad6ccc7419029b",
-  measurementId: "G-M5N8XMJ6YY"
+ apiKey: "AIzaSyC-5fjtVbici04aQzABJbDSZFT4BEJdUDw",
+ authDomain: "pashto-books-eae74.firebaseapp.com",
+ projectId: "pashto-books-eae74",
+ storageBucket: "pashto-books-eae74.firebasestorage.app",
+ messagingSenderId: "528700492418",
+ appId: "1:528700492418:web:36d78bc5ad6ccc7419029b",
+ measurementId: "G-M5N8XMJ6YY"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -171,173 +172,216 @@ const db = getFirestore(app);
 let BOOK_LIST = [];
 let active = "ټول";
 let query = "";
-
 const $ = s => document.querySelector(s);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[m]));
 
-function normalizeBook(doc) {
-  const d = doc.data();
-  return {
-    id: doc.id,
-    title: d.title || "",
-    author: d.author || "",
-    category: d.category || "نور",
-    language: d.language || "پښتو",
-    pdf: d.pdf || "",
-    cover: d.cover || "",
-    date: d.createdAt?.toDate ? d.createdAt.toDate().toISOString() : (d.date || ""),
-    pages: d.pages || "",
-    featured: d.featured || false
-  };
+function normalizeBook(bookDoc) {
+ const d = bookDoc.data();
+ return {
+  id: bookDoc.id,
+  _firebase: true,
+  title: d.title || "",
+  author: d.author || "",
+  category: d.category || "نور",
+  language: d.language || "پښتو",
+  pdf: d.pdf || "",
+  cover: d.cover || "",
+  date: d.createdAt?.toDate ? d.createdAt.toDate().toISOString() : (d.date || ""),
+  pages: d.pages || "",
+  featured: d.featured || false,
+  views: Number(d.views || 0),
+  downloads: Number(d.downloads || 0)
+ };
 }
 
 async function loadBooks() {
-  $("#loading").classList.remove("hidden");
+ $("#loading").classList.remove("hidden");
 
-  let oldBooks = [];
-  try {
-    if (typeof BOOKS !== "undefined" && Array.isArray(BOOKS)) {
-      oldBooks = BOOKS;
-    }
-  } catch (e) {}
-
-  try {
-    const snapshot = await getDocs(collection(db, "books"));
-    const firebaseBooks = snapshot.docs
-      .map(normalizeBook)
-      .filter(b => b.title && b.author && b.pdf);
-
-    const combined = [...oldBooks];
-    firebaseBooks.forEach(book => {
-      const index = combined.findIndex(
-        old => old.title?.trim() === book.title.trim()
-      );
-      if (index >= 0) combined[index] = book;
-      else combined.push(book);
-    });
-
-    BOOK_LIST = combined;
-  } catch (error) {
-    console.error("Firebase error:", error);
-    BOOK_LIST = oldBooks;
+ let oldBooks = [];
+ try {
+  if (typeof BOOKS !== "undefined" && Array.isArray(BOOKS)) {
+   oldBooks = BOOKS.map(b => ({
+    ...b,
+    _firebase: false,
+    views: Number(b.views || 0),
+    downloads: Number(b.downloads || 0)
+   }));
   }
+ } catch (e) {}
 
-  $("#loading").classList.add("hidden");
-  drawChips();
-  render();
-}
+ try {
+  const snapshot = await getDocs(collection(db, "books"));
+  const firebaseBooks = snapshot.docs
+   .map(normalizeBook)
+   .filter(b => b.title && b.author && b.pdf);
 
-function cats() {
-  return ["ټول", ...new Set(BOOK_LIST.map(b => b.category).filter(Boolean))];
-}
+  const combined = [...oldBooks];
 
-function drawChips() {
-  $("#chips").innerHTML = cats().map(c =>
-    `<button class="chip ${c === active ? "active" : ""}" data-c="${esc(c)}">${esc(c)}</button>`
-  ).join("");
-
-  document.querySelectorAll("#chips .chip").forEach(b => {
-    b.onclick = () => {
-      active = b.dataset.c;
-      drawChips();
-      render();
-    };
+  firebaseBooks.forEach(book => {
+   const index = combined.findIndex(
+    old => old.title?.trim() === book.title.trim()
+   );
+   if (index >= 0) combined[index] = book;
+   else combined.push(book);
   });
+
+  BOOK_LIST = combined;
+ } catch (error) {
+  console.error("Firebase error:", error);
+  BOOK_LIST = oldBooks;
+ }
+
+ $("#loading").classList.add("hidden");
+ drawChips();
+ render();
 }
 
-function list() {
-  const q = query.trim().toLowerCase();
+async function trackCounter(id, field) {
+ const b = BOOK_LIST.find(x => String(x.id) === String(id));
+ if (!b || !b._firebase) return;
 
-  let a = BOOK_LIST.filter(b =>
-    (active === "ټول" || b.category === active) &&
-    (!q || `${b.title} ${b.author} ${b.category} ${b.language}`.toLowerCase().includes(q))
-  );
+ b[field] = Number(b[field] || 0) + 1;
+ render();
 
-  if ($("#sort").value === "title") {
-    a.sort((x,y) => x.title.localeCompare(y.title,"ps"));
-  } else if ($("#sort").value === "author") {
-    a.sort((x,y) => x.author.localeCompare(y.author,"ps"));
-  } else {
-    a.sort((x,y) => new Date(y.date || 0) - new Date(x.date || 0));
-  }
-
-  return a;
+ try {
+  await updateDoc(doc(db, "books", String(id)), {
+   [field]: increment(1)
+  });
+ } catch (error) {
+  console.error("Counter error:", error);
+ }
 }
 
 window.openBook = function(id) {
-  const b = BOOK_LIST.find(x => String(x.id) === String(id));
-  if (!b || !b.pdf) return;
+ const b = BOOK_LIST.find(x => String(x.id) === String(id));
+ if (!b || !b.pdf) return;
 
-  $("#modalTitle").textContent = b.title;
-  $("#reader").src = encodeURI(b.pdf);
-  $("#modal").classList.add("open");
+ trackCounter(id, "views");
+
+ $("#modalTitle").textContent = b.title;
+ $("#reader").src = encodeURI(b.pdf);
+ $("#modal").classList.add("open");
 };
 
+window.downloadBook = function(id, url, title) {
+ trackCounter(id, "downloads");
+
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = (title || "book") + ".pdf";
+ a.target = "_blank";
+ a.rel = "noopener";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+};
+
+function cats() {
+ return ["ټول", ...new Set(BOOK_LIST.map(b => b.category).filter(Boolean))];
+}
+
+function drawChips() {
+ $("#chips").innerHTML = cats().map(c =>
+  `<button class="chip ${c === active ? "active" : ""}" data-c="${esc(c)}">${esc(c)}</button>`
+ ).join("");
+
+ document.querySelectorAll("#chips .chip").forEach(b => {
+  b.onclick = () => {
+   active = b.dataset.c;
+   drawChips();
+   render();
+  };
+ });
+}
+
+function list() {
+ const q = query.trim().toLowerCase();
+
+ let a = BOOK_LIST.filter(b =>
+  (active === "ټول" || b.category === active) &&
+  (!q || `${b.title} ${b.author} ${b.category} ${b.language}`.toLowerCase().includes(q))
+ );
+
+ if ($("#sort").value === "title") {
+  a.sort((x,y) => x.title.localeCompare(y.title,"ps"));
+ } else if ($("#sort").value === "author") {
+  a.sort((x,y) => x.author.localeCompare(y.author,"ps"));
+ } else {
+  a.sort((x,y) => new Date(y.date || 0) - new Date(x.date || 0));
+ }
+
+ return a;
+}
+
 function render() {
-  const a = list();
+ const a = list();
 
-  $("#grid").innerHTML = a.map(b => `
-    <article class="card">
-      <div class="cover">
-        ${b.featured ? '<span class="badge">ځانګړی</span>' : ""}
-        ${b.cover ? `<img src="${esc(b.cover)}" alt="${esc(b.title)}" onerror="this.remove()">` : ""}
-        <div>${esc(b.title)}<small>${esc(b.author)}</small></div>
-      </div>
-      <div class="body">
-        <h3 class="title">${esc(b.title)}</h3>
-        <p class="author">✍️ ${esc(b.author)}</p>
-        <div class="meta">
-          <span>${esc(b.category)}</span>
-          <span>${esc(b.language)}</span>
-          ${b.pages ? `<span>${esc(b.pages)} مخونه</span>` : ""}
-        </div>
-        <div class="actions">
-          <button class="btn primary" onclick="openBook('${esc(b.id)}')">📖 لوستل</button>
-          <a class="btn outline" href="${encodeURI(b.pdf)}" download>⬇️ ډاونلوډ</a>
-        </div>
-      </div>
-    </article>
-  `).join("");
+ $("#grid").innerHTML = a.map(b => `
+  <article class="card">
+   <div class="cover">
+    ${b.featured ? '<span class="badge">ځانګړی</span>' : ""}
+    ${b.cover ? `<img src="${esc(b.cover)}" alt="${esc(b.title)}" onerror="this.remove()">` : ""}
+    <div>${esc(b.title)}<small>${esc(b.author)}</small></div>
+   </div>
+   <div class="body">
+    <h3 class="title">${esc(b.title)}</h3>
+    <p class="author">✍️ ${esc(b.author)}</p>
+    <div class="meta">
+     <span>${esc(b.category)}</span>
+     <span>${esc(b.language)}</span>
+     ${b.pages ? `<span>${esc(b.pages)} مخونه</span>` : ""}
+    </div>
+    <div class="counts">
+     <span>👁️ ${Number(b.views || 0)} لوستل</span>
+     <span>⬇️ ${Number(b.downloads || 0)} ډاونلوډ</span>
+    </div>
+    <div class="actions">
+     <button class="btn primary" onclick="openBook('${esc(b.id)}')">📖 لوستل</button>
+     <button class="btn outline" onclick="downloadBook('${esc(b.id)}','${esc(b.pdf)}','${esc(b.title)}')">⬇️ ډاونلوډ</button>
+    </div>
+   </div>
+  </article>
+ `).join("");
 
-  $("#empty").classList.toggle("hidden", a.length > 0);
-  $("#resultTitle").textContent = active === "ټول" ? "ټول کتابونه" : active;
-  $("#bookCount").textContent = BOOK_LIST.length;
-  $("#catCount").textContent = cats().length - 1;
+ $("#empty").classList.toggle("hidden", a.length > 0);
+ $("#resultTitle").textContent = active === "ټول" ? "ټول کتابونه" : active;
+ $("#bookCount").textContent = BOOK_LIST.length;
+ $("#catCount").textContent = cats().length - 1;
 }
 
 $("#q").oninput = e => {
-  query = e.target.value;
-  render();
+ query = e.target.value;
+ render();
 };
 
 $("#searchBtn").onclick = () => {
-  query = $("#q").value;
-  render();
+ query = $("#q").value;
+ render();
 };
 
 $("#sort").onchange = render;
 
 $("#clear").onclick = () => {
-  active = "ټول";
-  query = "";
-  $("#q").value = "";
-  drawChips();
-  render();
+ active = "ټول";
+ query = "";
+ $("#q").value = "";
+ drawChips();
+ render();
 };
 
 $("#close").onclick = () => {
-  $("#modal").classList.remove("open");
-  $("#reader").src = "";
+ $("#modal").classList.remove("open");
+ $("#reader").src = "";
 };
 
 $("#modal").onclick = e => {
-  if (e.target.id === "modal") {
-    $("#modal").classList.remove("open");
-    $("#reader").src = "";
-  }
+ if (e.target.id === "modal") {
+  $("#modal").classList.remove("open");
+  $("#reader").src = "";
+ }
 };
 
 $("#year").textContent = new Date().getFullYear();
